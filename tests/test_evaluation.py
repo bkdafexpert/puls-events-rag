@@ -61,3 +61,4 @@ def test_reponse_normale_n_est_pas_un_refus():
 def test_moyenne_ignore_les_valeurs_absentes():
     assert mean([1.0, None, 0.0]) == 0.5
     assert mean([None]) is None
+    assert mean([float("nan"), 1.0]) == 1.0

@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     chunk_size: int = 1000
     chunk_overlap: int = 150
     top_k: int = 5
+    fetch_k: int = 60  # candidats récupérés dans Faiss avant dédoublonnage et pénalité
+    past_penalty: float = 0.05  # distance ajoutée aux événements terminés (0 = désactivé), calibrée sur eval/
 
     # Chemins
     raw_path: Path = ROOT / "data" / "raw" / "events.json"

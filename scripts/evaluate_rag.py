@@ -68,6 +68,9 @@ def ragas_scores(df: pd.DataFrame, settings) -> pd.DataFrame:
     from puls_events_rag.indexing import get_embeddings
     from puls_events_rag.rag import get_llm
 
+    # L'API Mistral ne génère qu'une réponse par appel : answer_relevancy génère donc 1 question (et non 3)
+    answer_relevancy.strictness = 1
+
     in_scope = df[df["category"] != "hors_perimetre"]
     dataset = EvaluationDataset(
         samples=[

@@ -90,5 +90,6 @@ def is_refusal(answer: str) -> bool:
 
 
 def mean(values) -> float | None:
-    values = [v for v in values if v is not None]
+    """Moyenne en ignorant les valeurs absentes (None ou NaN : métrique non applicable ou échec du juge)."""
+    values = [float(v) for v in values if v is not None and v == v]
     return sum(values) / len(values) if values else None
