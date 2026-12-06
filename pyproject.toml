@@ -13,6 +13,7 @@ dependencies = [
     "langchain-mistralai>=1.2.0",
     "langchain-text-splitters>=1.2.0",
     "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
     "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
     "uvicorn[standard]>=0.55.0",
@@ -54,3 +55,6 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
 "scripts/*" = ["S"]
+
+[tool.uv]
+default-groups = ["dev", "eval"]
