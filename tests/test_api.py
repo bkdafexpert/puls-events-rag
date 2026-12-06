@@ -18,7 +18,7 @@ def service(events, fake_embeddings):
 
 
 def make_client(service, **settings):
-    app = create_app(Settings(**settings), loader=lambda s: service)
+    app = create_app(Settings(_env_file=None, **settings), loader=lambda s: service)
     return TestClient(app)
 
 
@@ -49,7 +49,7 @@ def test_ask_503_si_index_absent():
     def failing_loader(settings):
         raise FileNotFoundError("Index Faiss absent")
 
-    with TestClient(create_app(Settings(), loader=failing_loader)) as client:
+    with TestClient(create_app(Settings(_env_file=None), loader=failing_loader)) as client:
         assert client.post("/ask", json={"question": "Un concert ?"}).status_code == 503
         health = client.get("/health").json()
     assert health["status"] == "degraded" and "Index Faiss absent" in health["detail"]

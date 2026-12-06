@@ -43,3 +43,12 @@ def test_prompt_contient_date_ville_et_contexte(events):
     assert "06/12/2026" in system and "Montpellier" in system
     assert "[1] Événement :" in system
     assert "UNIQUEMENT" in system
+
+
+def test_les_evenements_a_venir_passent_devant(events, fake_embeddings):
+    store = build_index(build_documents(events), fake_embeddings)
+    llm = FakeListChatModel(responses=["ok"])
+    # Au 01/01/2027, seule l'exposition (uid 2, jusqu'au 31/01/2027) n'est pas terminée
+    service = RAGService(store, llm, k=3, today=lambda: date(2027, 1, 1), past_penalty=100.0)
+    uids = [d.metadata["uid"] for d in service.retrieve("Concert de jazz")]
+    assert uids[0] == "2" and sorted(uids) == ["1", "2", "3"]

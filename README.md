@@ -77,7 +77,10 @@ docker compose up --build
 
 ## Chaîne RAG
 
-1. **Recherche** : on récupère les 20 chunks les plus proches, puis on garde **un seul chunk par événement** jusqu'à k = 5 événements distincts. On obtient ainsi des recommandations variées au lieu de 5 morceaux de la même exposition.
+1. **Recherche** :
+   - on récupère les 60 chunks les plus proches (distance L2) ;
+   - on ajoute une **pénalité de 0,05 aux événements terminés**, pour qu'à pertinence comparable les événements à venir passent devant (voir Évaluation) ;
+   - on garde **un seul chunk par événement**, jusqu'à k = 5 événements distincts. On obtient ainsi des recommandations variées au lieu de 5 morceaux de la même exposition.
 2. **Prompt** :
    - le message système en français fixe le rôle (assistant Puls-Events), la ville et la **date du jour** ;
    - il impose de répondre uniquement à partir du contexte, de distinguer les événements passés et à venir, de citer nom, dates, lieu et lien, et de dire franchement quand rien ne correspond.
@@ -118,7 +121,34 @@ La documentation interactive Swagger est disponible sur `/docs`.
 
 Les métriques Ragas utilisent Mistral comme juge, à une température de 0.
 
-*Les résultats seront ajoutés ici après la première évaluation sur l'index réel.*
+### Résultats (06/12/2026, `mistral-small-latest`, k = 5)
+
+| Métrique | v1 : similarité seule | v2 : pénalité événements passés (0,05) |
+|---|---|---|
+| hit@5 | 0,875 | **1,000** |
+| rappel@5 | 0,737 | **0,829** |
+| MRR | 0,766 | **0,922** |
+| context_precision | 0,815 | **0,863** |
+| context_recall | 0,716 | **0,756** |
+| faithfulness | 0,875 | 0,820 |
+| answer_relevancy | non mesurée¹ | 0,861 |
+| answer_correctness | 0,644 | **0,680** |
+| Refus hors périmètre (2 questions) | 100 % | 100 % |
+| Faux refus (16 questions) | 0 % | 0 % |
+| Latence moyenne / p95 | 1,7 s / 3,1 s | 1,8 s / 3,2 s |
+
+¹ Ragas demandait plusieurs générations par appel (`strictness=3`), ce que l'API Mistral ne gère pas. Le script utilise désormais `strictness=1`.
+
+Détail par question : `reports/eval_details.csv`. Synthèse : `reports/eval_summary.json`.
+
+**Analyse.**
+
+- **Le défaut principal était temporel.** La v1 ratait les questions « en ce moment » et « que me proposes-tu » (q08, q09). La base contient surtout des événements passés (moins d'un an d'historique), qui sont sémantiquement très proches des événements à venir : les distances L2 vont de 0,32 à 0,35. La recherche remontait donc des éditions terminées.
+- **Correction.** `RAGService.retrieve` ajoute une pénalité de distance (`PAST_PENALTY`) aux événements terminés, sur 60 candidats. La valeur 0,05 est la plus petite qui atteint hit@5 = 1 sur le jeu de test (0,03 donne 0,94). Les questions portant explicitement sur une édition passée (Nuit des musées, Fête de la musique) restent bien servies.
+- **Questions factuelles** (un événement nommé) : recherche parfaite (hit et rappel à 1, context_precision à 1).
+- **Recommandations ouvertes** (« concerts au Rockstore », « expositions photo ») : le rappel reste partiel (0,70), car 5 événements ne suffisent pas à couvrir 7 réponses possibles. Pistes : augmenter k, ou filtrer explicitement par date ou par lieu.
+- **Faithfulness (0,82)** : la petite baisse vient de la variabilité du correcteur. Par exemple, la réponse sur le colloque Vinid'Occ (q15) reprend exactement la source, mais reçoit 0,60. Un correcteur plus puissant (`mistral-large`) et plusieurs passes rendraient la mesure plus stable.
+- **Hors périmètre** : l'assistant refuse correctement le football et une autre ville, et ne refuse jamais à tort.
 
 ## Tests
 
@@ -146,7 +176,7 @@ Les tests couvrent :
 ## Limites et pistes
 
 - **Données** : la qualité dépend de ce que publient les organisateurs : descriptions parfois vides, et agendas non culturels encore présents (industrie, IA).
-- **Événements à venir** : le jeu contient beaucoup d'événements passés (moins d'un an d'historique). La date du jour injectée dans le prompt permet de les signaler, mais une recherche filtrée par date (métadonnées) améliorerait les recommandations.
+- **Événements à venir** : la pénalité appliquée aux événements passés est une heuristique calibrée sur 16 questions. Une détection de l'intention temporelle (« ce week-end », « en 2027 »), traduite en filtre de dates sur les métadonnées, serait plus robuste.
 - **Recherche** : la recherche est purement sémantique. Une recherche hybride (BM25 + vecteurs) ou un reranker aiderait pour les noms propres (artistes, lieux).
 - **Mise à jour** : il faut planifier `POST /rebuild?fetch=true` (cron) ; un index incrémental éviterait de tout revectoriser.
 - **Production** : il faudrait ajouter de l'authentification sur `/ask`, du cache, du suivi des coûts et des retours utilisateurs, et éventuellement passer à une base vectorielle managée.

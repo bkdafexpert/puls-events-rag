@@ -60,23 +60,44 @@ class RAGAnswer:
 class RAGService:
     """Point d'entrée unique du système RAG, utilisé par l'API, les scripts et l'évaluation."""
 
-    def __init__(self, store: FAISS, llm: BaseChatModel, k: int = 5, city: str = "Montpellier", today=date.today):
+    def __init__(
+        self,
+        store: FAISS,
+        llm: BaseChatModel,
+        k: int = 5,
+        city: str = "Montpellier",
+        today=date.today,
+        fetch_k: int = 60,
+        past_penalty: float = 0.0,
+    ):
         self.store = store
         self.llm = llm
         self.k = k
         self.city = city
         self.today = today
+        self.fetch_k = fetch_k
+        self.past_penalty = past_penalty
         self.chain = PROMPT | llm | StrOutputParser()
 
     def retrieve(self, question: str, k: int | None = None) -> list[Document]:
-        docs = self.store.similarity_search(question, k=max((k or self.k) * 4, 20))
-        # Plusieurs chunks d'un même événement : on n'en garde qu'un pour diversifier les recommandations
-        unique, seen = [], set()
-        for doc in docs:
-            if doc.metadata["uid"] not in seen:
-                seen.add(doc.metadata["uid"])
-                unique.append(doc)
-        return unique[: k or self.k]
+        """Les k événements les plus proches de la question, un seul chunk par événement.
+
+        Les événements déjà terminés reçoivent une pénalité de distance (`past_penalty`) : à pertinence
+        comparable, un événement à venir passe devant, mais un événement passé nettement plus pertinent
+        (question sur une édition passée) reste en tête.
+        """
+        k = k or self.k
+        today = self.today().isoformat()
+        hits = self.store.similarity_search_with_score(question, k=max(k * 4, self.fetch_k))
+        best: dict[str, tuple[float, Document]] = {}
+        for doc, distance in hits:
+            last_date = doc.metadata.get("last_date") or ""
+            score = float(distance) + (self.past_penalty if last_date[:10] < today else 0.0)
+            uid = doc.metadata["uid"]
+            if uid not in best or score < best[uid][0]:
+                best[uid] = (score, doc)
+        ranked = sorted(best.values(), key=lambda item: item[0])
+        return [doc for _, doc in ranked[:k]]
 
     def ask(self, question: str, k: int | None = None) -> RAGAnswer:
         question = question.strip()
@@ -115,4 +136,11 @@ def load_service(settings: Settings) -> RAGService:
     from puls_events_rag.indexing import get_embeddings, load_index
 
     store = load_index(settings.index_dir, get_embeddings(settings))
-    return RAGService(store, get_llm(settings), k=settings.top_k, city=settings.city)
+    return RAGService(
+        store,
+        get_llm(settings),
+        k=settings.top_k,
+        city=settings.city,
+        fetch_k=settings.fetch_k,
+        past_penalty=settings.past_penalty,
+    )
