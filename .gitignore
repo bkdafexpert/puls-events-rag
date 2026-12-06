@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets
+.env
+
+# Données et index (reconstruits par les scripts)
+data/raw/
+data/processed/
+index/
+
+# Outils
+.pytest_cache/
+.ruff_cache/
+.DS_Store

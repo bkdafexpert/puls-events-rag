@@ -1,0 +1,52 @@
+[project]
+name = "puls-events-rag"
+version = "0.1.0"
+description = "POC d'assistant RAG (LangChain, Mistral, Faiss) de recommandation d'événements culturels pour Puls-Events"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-mistralai>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
+    "pandas>=3.1.2",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+eval = [
+    "ragas>=0.4.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["mistral: tests qui appellent l'API Mistral (MISTRAL_API_KEY requise)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"scripts/*" = ["S"]
