@@ -34,6 +34,7 @@ eval = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+filterwarnings = ["ignore:`langchain-community` is being sunset:DeprecationWarning"]
 markers = ["mistral: tests qui appellent l'API Mistral (MISTRAL_API_KEY requise)"]
 
 [tool.ruff]
