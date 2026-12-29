@@ -53,6 +53,7 @@ docker compose up --build
 | `eval/qa_reference.jsonl` | Jeu de test annoté (18 questions) |
 | `tests/` | Tests unitaires (Pytest) |
 | `Dockerfile`, `docker-compose.yml` | Conteneurisation de l'API |
+| `livrables/` | Présentation de soutenance (PowerPoint) |
 
 ## Données
 
