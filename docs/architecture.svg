@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 980" width="1660" height="980" role="img" aria-labelledby="t">
+<title id="t">Diagramme de composants UML du système RAG Puls-Events</title>
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#333" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;text-anchor:middle;fill:#1b2b33}.st{font-size:13px;font-style:italic}.nm{font-size:18px;font-weight:bold}.tx{font-size:14.5px}.lb{font-size:14px;fill:#333}.dep{fill:none;stroke:#333;stroke-width:1.5;stroke-dasharray:7 4}</style>
+<rect width="1660" height="980" fill="#fff"/>
+<path d="M330 60 V32 H560 V60" fill="#eef5f6" stroke="#1f4e5f" stroke-width="1.8"/><rect x="330" y="60" width="910" height="890" fill="#f7fafb" stroke="#1f4e5f" stroke-width="1.8"/><text x="345" y="52" class="nm" style="text-anchor:start">Dépôt puls-events-rag</text>
+<rect x="630" y="90" width="250" height="90" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="755.0" y="112" class="st">«component»</text><text x="755.0" y="134" class="nm">pipeline.py</text>
+<text x="755.0" y="155" class="tx">Reconstruction de l&#x27;index</text>
+<g fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.3"><rect x="852" y="99" width="17" height="20"/><rect x="847" y="103" width="10" height="4"/><rect x="847" y="111" width="10" height="4"/></g>
+<rect x="950" y="90" width="250" height="90" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="1075.0" y="112" class="st">«component»</text><text x="1075.0" y="134" class="nm">config.py</text>
+<text x="1075.0" y="155" class="tx">Paramètres (.env), lus par tous</text>
+<g fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.3"><rect x="1172" y="99" width="17" height="20"/><rect x="1167" y="103" width="10" height="4"/><rect x="1167" y="111" width="10" height="4"/></g>
+<rect x="390" y="290" width="250" height="100" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="515.0" y="312" class="st">«component»</text><text x="515.0" y="334" class="nm">data.py</text>
+<text x="515.0" y="355" class="tx">Collecte et nettoyage</text>
+<text x="515.0" y="373" class="tx">659 événements</text>
+<g fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.3"><rect x="612" y="299" width="17" height="20"/><rect x="607" y="303" width="10" height="4"/><rect x="607" y="311" width="10" height="4"/></g>
+<rect x="880" y="290" width="280" height="100" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="1020.0" y="312" class="st">«component»</text><text x="1020.0" y="334" class="nm">indexing.py</text>
+<text x="1020.0" y="355" class="tx">Découpage, embeddings, index</text>
+<text x="1020.0" y="373" class="tx">1 094 chunks</text>
+<g fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.3"><rect x="1132" y="299" width="17" height="20"/><rect x="1127" y="303" width="10" height="4"/><rect x="1127" y="311" width="10" height="4"/></g>
+<rect x="390" y="510" width="250" height="90" fill="#fdf0dc" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="515.0" y="532" class="st">«artifact»</text><text x="515.0" y="554" class="nm">events.parquet</text>
+<text x="515.0" y="575" class="tx">Événements nettoyés</text>
+<rect x="880" y="510" width="280" height="90" fill="#fdf0dc" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="1020.0" y="532" class="st">«artifact»</text><text x="1020.0" y="554" class="nm">index/ (Faiss)</text>
+<text x="1020.0" y="575" class="tx">IndexFlatL2, 1 024 dimensions</text>
+<rect x="390" y="720" width="250" height="100" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="515.0" y="742" class="st">«component»</text><text x="515.0" y="764" class="nm">api.py</text>
+<text x="515.0" y="785" class="tx">API REST FastAPI</text>
+<text x="515.0" y="803" class="tx">/ask  /rebuild  /health</text>
+<g fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.3"><rect x="612" y="729" width="17" height="20"/><rect x="607" y="733" width="10" height="4"/><rect x="607" y="741" width="10" height="4"/></g>
+<rect x="880" y="720" width="280" height="100" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="1020.0" y="742" class="st">«component»</text><text x="1020.0" y="764" class="nm">rag.py</text>
+<text x="1020.0" y="785" class="tx">RAGService (LangChain)</text>
+<text x="1020.0" y="803" class="tx">recherche, prompt, génération</text>
+<g fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.3"><rect x="1132" y="729" width="17" height="20"/><rect x="1127" y="733" width="10" height="4"/><rect x="1127" y="741" width="10" height="4"/></g>
+<rect x="390" y="860" width="250" height="70" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="515.0" y="882" class="st">«component»</text><text x="515.0" y="904" class="nm">evaluation.py</text>
+<g fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.3"><rect x="612" y="869" width="17" height="20"/><rect x="607" y="873" width="10" height="4"/><rect x="607" y="881" width="10" height="4"/></g>
+<rect x="30" y="290" width="220" height="100" fill="#ececf4" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="140.0" y="312" class="st">«external»</text><text x="140.0" y="334" class="nm">OpenAgenda</text>
+<text x="140.0" y="355" class="tx">Jeu de données public</text>
+<text x="140.0" y="373" class="tx">Opendatasoft</text>
+<g fill="#ececf4" stroke="#1f4e5f" stroke-width="1.3"><rect x="222" y="299" width="17" height="20"/><rect x="217" y="303" width="10" height="4"/><rect x="217" y="311" width="10" height="4"/></g>
+<rect x="30" y="720" width="220" height="100" fill="#ececf4" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="140.0" y="742" class="st">«external»</text><text x="140.0" y="764" class="nm">Client HTTP</text>
+<text x="140.0" y="785" class="tx">Swagger, curl,</text>
+<text x="140.0" y="803" class="tx">application Puls-Events</text>
+<g fill="#ececf4" stroke="#1f4e5f" stroke-width="1.3"><rect x="222" y="729" width="17" height="20"/><rect x="217" y="733" width="10" height="4"/><rect x="217" y="741" width="10" height="4"/></g>
+<rect x="1400" y="290" width="230" height="530" fill="#ececf4" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="1515.0" y="312" class="st">«external»</text><text x="1515.0" y="334" class="nm">API Mistral</text>
+<g fill="#ececf4" stroke="#1f4e5f" stroke-width="1.3"><rect x="1602" y="299" width="17" height="20"/><rect x="1597" y="303" width="10" height="4"/><rect x="1597" y="311" width="10" height="4"/></g>
+<text x="1515" y="372" class="tx">mistral-embed</text><text x="1515" y="775" class="tx">mistral-small-latest</text>
+<rect x="880" y="860" width="280" height="70" fill="#e3f1ea" stroke="#1f4e5f" stroke-width="1.8"/>
+<text x="1020.0" y="882" class="st">«script»</text><text x="1020.0" y="904" class="nm">scripts/evaluate_rag.py</text>
+<polyline points="700,180 700,235 515,235 515,290" class="dep" marker-end="url(#a)"/>
+<text x="525" y="227" class="lb" style="text-anchor:start">collecte et nettoyage</text>
+<polyline points="810,180 810,235 1020,235 1020,290" class="dep" marker-end="url(#a)"/>
+<text x="830" y="227" class="lb" style="text-anchor:start">découpage et indexation</text>
+<polyline points="880,135 950,135" class="dep" marker-end="url(#a)"/>
+<polyline points="390,340 250,340" class="dep" marker-end="url(#a)"/>
+<text x="292" y="330" class="lb" style="text-anchor:middle">HTTPS</text>
+<polyline points="515,390 515,510" class="dep" marker-end="url(#a)"/>
+<text x="525" y="455" class="lb" style="text-anchor:start">lit / écrit</text>
+<polyline points="1020,390 1020,510" class="dep" marker-end="url(#a)"/>
+<text x="1010" y="455" class="lb" style="text-anchor:end">lit / écrit</text>
+<polyline points="1160,340 1400,340" class="dep" marker-end="url(#a)"/>
+<text x="1322" y="312" class="lb" style="text-anchor:middle">vectorise les chunks</text>
+<text x="1322" y="329" class="lb" style="text-anchor:middle">et la question</text>
+<polyline points="250,770 390,770" class="dep" marker-end="url(#a)"/>
+<text x="290" y="760" class="lb" style="text-anchor:middle">HTTP</text>
+<polyline points="640,770 880,770" class="dep" marker-end="url(#a)"/>
+<text x="760" y="760" class="lb" style="text-anchor:middle">ask(question, k)</text>
+<polyline points="1020,720 1020,600" class="dep" marker-end="url(#a)"/>
+<text x="1010" y="655" class="lb" style="text-anchor:end">recherche des</text>
+<text x="1010" y="672" class="lb" style="text-anchor:end">plus proches voisins</text>
+<polyline points="1160,745 1200,745 1200,370 1160,370" class="dep" marker-end="url(#a)"/>
+<text x="1192" y="655" class="lb" style="text-anchor:end">charge</text>
+<text x="1192" y="672" class="lb" style="text-anchor:end">l&#x27;index</text>
+<polyline points="1160,790 1400,790" class="dep" marker-end="url(#a)"/>
+<text x="1322" y="780" class="lb" style="text-anchor:middle">génère la réponse</text>
+<polyline points="390,740 355,740 355,125 630,125" class="dep" marker-end="url(#a)"/>
+<text x="365" y="117" class="lb" style="text-anchor:start">POST /rebuild</text>
+<polyline points="1020,860 1020,820" class="dep" marker-end="url(#a)"/>
+<text x="1030" y="846" class="lb" style="text-anchor:start">pose les 18 questions</text>
+<polyline points="880,895 640,895" class="dep" marker-end="url(#a)"/>
+<text x="760" y="885" class="lb" style="text-anchor:middle">métriques</text>
+<g transform="translate(30,880)"><line x1="0" y1="0" x2="45" y2="0" class="dep" marker-end="url(#a)"/><text x="55" y="4" class="lb" style="text-anchor:start">dépendance UML (utilise)</text><rect x="0" y="18" width="16" height="12" fill="#e3f1ea" stroke="#1f4e5f"/><text x="55" y="29" class="lb" style="text-anchor:start">code du projet</text><rect x="0" y="40" width="16" height="12" fill="#fdf0dc" stroke="#1f4e5f"/><text x="55" y="51" class="lb" style="text-anchor:start">fichier de données</text><rect x="0" y="62" width="16" height="12" fill="#ececf4" stroke="#1f4e5f"/><text x="55" y="73" class="lb" style="text-anchor:start">système externe</text></g>
+</svg>
