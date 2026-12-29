@@ -1,0 +1,173 @@
+id,category,question,reference,answer,expected_uids,retrieved_uids,hit@k,recall@k,rr,refusal,latency_s,faithfulness,answer_relevancy,context_precision,context_recall,answer_correctness
+q01,factuel,Où et quand a lieu l'exposition « Lucien Hervé. Dialogue avec le Soleil » ?,"L'exposition « Lucien Hervé. Dialogue avec le Soleil » a lieu au Pavillon Populaire à Montpellier, du 9 décembre 2026 au 11 avril 2027.","L'exposition **« Lucien Hervé. Dialogue avec le Soleil »** a lieu au **Pavillon Populaire** (Esplanade Charles de Gaulle, 34000 Montpellier) du **9 décembre 2026 au 11 avril 2027**.
+
+🔗 [Plus d'infos](https://openagenda.com/bicentenaire-photographie-fr/events/lucien-herve-ombre-et-lumiere)",['51480428'],"['51480428', '41808465', '45489890', '3525541', '44021628']",1.0,1.0,1.0,False,1.79,1.0,0.9498399059128759,0.9999999999,1.0,0.8372539957561571
+q02,factuel,Quand se déroule le Festival Arabesques et où ?,"Le Festival Arabesques, festival des arts du monde arabe, s'est déroulé du 8 au 20 septembre 2026 au Domaine d'O à Montpellier, avec une programmation en partie gratuite.","Le **Festival Arabesques** se déroule du **8 au 20 septembre 2026** au **Domaine d'O**, situé **178 Rue de la Carrierasse, 34090 Montpellier**.
+
+👉 *Lien utile* : [Festival Arabesques](https://openagenda.com/saison-mediterranee-2026/events/festival-arabesques-683366)",['40754350'],"['40754350', '74533467', '51082368', '36818210', '4268438']",1.0,1.0,1.0,False,1.396,1.0,0.8769069821648839,0.99999999995,1.0,0.6623241009961656
+q03,factuel,Combien coûte l'entrée du Vinyl Pop-Up Market de Montpellier ?,"L'entrée du 11e Vinyl Pop-Up Market (dimanche 18 janvier 2026, Halle Tropisme) coûtait 3 €, gratuite pour les moins de 16 ans, les étudiants et les demandeurs d'emploi.","Voici les tarifs pour le **Vinyl Pop-Up Market de Montpellier** :
+
+- **Entrée** : 3€
+- **Gratuit** pour les moins de 16 ans, les étudiant·e·s et les demandeur·se·s d'emploi.
+
+*(Les événements du 29/11/2026 et du 18/01/2026 ont les mêmes conditions.)*
+
+Tu veux des infos sur un autre événement ? 😊",['70401435'],"['70401435', '69550167', '41808465', '18257868', '18234675']",1.0,1.0,1.0,False,1.064,1.0,0.9065432369493299,0.9999999999,1.0,0.821959364439367
+q04,factuel,Quand joue Pony Pony Run Run à Montpellier ?,Pony Pony Run Run joue au Rockstore à Montpellier le jeudi 25 mars 2027 à 20h.,"Pony Pony Run Run joue à Montpellier le **jeudi 25 mars 2027 à 20h00** au **Rockstore**, 20 Rue de Verdun.
+
+🔗 [Plus d'infos](https://openagenda.com/shotgun/events/pony-pony-run-run-le-rockstore)",['30750145'],"['30750145', '72640103', '78579426', '61625562', '92217089']",1.0,1.0,1.0,False,0.822,0.75,0.9227597069618915,0.9999999999,1.0,0.8828409143616587
+q05,factuel,Quel concert de Jok'Air est prévu à Montpellier ?,Jok'Air se produit à la Sud de France Arena de Montpellier le samedi 9 octobre 2027 à 20h.,"Voici le concert de Jok'Air prévu à Montpellier :
+
+**JOK'AIR**
+📅 **Samedi 9 octobre 2027 à 20h00**
+📍 **Sud de France Arena, Parc des Expositions**
+🔗 [Lien pour plus d'infos](https://openagenda.com/shotgun/events/jokair-a-la-sud-de-france-arena-de-montpellier)
+
+*(Prix : de 49,99 € à 79,99 €)*",['25120279'],"['25120279', '9797278', '78579426', '29694762', '12377485']",1.0,1.0,1.0,False,1.117,0.8,0.9226729349762336,0.9999999999,1.0,0.7998526943906112
+q06,recommandation,Quels concerts sont prévus au Rockstore dans les prochains mois ?,"Au Rockstore sont prévus notamment : BAMBY (6 février 2027), Kemmler (17 février 2027), Jeanjass (19 février 2027), Typhee (4 mars 2027), Les Wriggles (6 mars 2027), Pony Pony Run Run (25 mars 2027) et Assassin (9 avril 2027).","Voici les concerts à venir au **Rockstore** dans les prochains mois :
+
+🎤 **ASSASSIN (official)**
+📅 **Vendredi 9 avril 2027** à 19h00
+💰 À partir de 30.99 €
+🔗 [Plus d'infos](https://openagenda.com/shotgun/events/assassin-official)
+
+---
+
+🎤 **BAMBY**
+📅 **Samedi 6 février 2027** à 19h30
+💰 À partir de 27.5 €
+🔗 [Plus d'infos](https://openagenda.com/shotgun/events/bamby-2891421)
+
+---
+🎤 **JEANJASS**
+📅 **Vendredi 19 février 2027** à 19h30
+💰 À partir de 30.5 €
+🔗 [Plus d'infos](https://openagenda.com/shotgun/events/jeanjass-6091311)
+
+---
+Si tu cherches un style en particulier, n'hésite pas à préciser ! 😊","['72640103', '9797278', '29694762', '4631221', '56712510', '30750145', '78579426']","['78579426', '72640103', '68772538', '29694762', '53459021']",1.0,0.42857142857142855,1.0,False,2.4,0.6363636363636364,0.8500861379803806,0.249999999975,0.42857142857142855,0.5352511515878314
+q07,recommandation,"J'aime les échecs, y a-t-il des rencontres prévues dans des bars en décembre ?","Oui, les Knight Clubbers organisent des soirées d'échecs gratuites et conviviales dans des bars : au Drapeau Rouge le lundi 7 décembre à 19h et au Bonsoir Cocktail Bar le mardi 8 décembre à 19h.","Oui ! Voici les rencontres d'échecs en bar prévues à Montpellier en décembre 2026 :
+
+1. **Rencontre d'échecs à Bonsoir Cocktail Bar**
+   📅 **Mardi 8 décembre 2026** (19h-22h)
+   📍 **Bonsoir Cocktail Bar**, 6 Rue de la Croix d'Or
+   🔗 [Inscription gratuite conseillée](https://www.knightclubbers.com/meetup/669365?utm_source=openagenda&utm_medium=agenda)
+
+2. **Rencontre d'échecs à Drapeau Rouge**
+   📅 **Lundi 7 décembre 2026** (19h-22h)
+   📍 **Drapeau Rouge**, 53 Rue du Faubourg Boutonnet
+   🔗 [Inscription gratuite conseillée](https://www.knightclubbers.com/meetup/670422?utm_source=openagenda&utm_medium=agenda)
+
+Ambiance conviviale, échiquiers fournis et entrée gratuite ! 😊","['59654702', '68267415']","['68267415', '59654702', '46335415', '71793327', '40271329']",1.0,1.0,1.0,False,2.339,1.0,0.8332863318955788,0.99999999995,1.0,0.7197915397192419
+q08,recommandation,"Je suis célibataire et j'aime la randonnée, que me proposes-tu ?","RandoDate organise des apéros des randonneurs célibataires dans le centre-ville de Montpellier, en petit groupe et avec inscription gratuite, par exemple les 8, 11, 15 et 18 décembre à 19h.","Voici les événements à venir qui pourraient t'intéresser :
+
+🥾 **Apéro des randonneurs — Montpellier**
+- **Date** : Vendredi 18 décembre 2026 à 19h00
+- **Lieu** : Centre-ville de Montpellier (lieu exact à confirmer après inscription)
+- **Inscription** : Gratuite sur [RandoDate](https://www.randodate.fr/soirees-celibataires/montpellier-34)
+
+Un apéro convivial pour préparer une rando ensemble, échanger sur les itinéraires et rencontrer d'autres passionné·e·s. Petit groupe (8 max), ambiance détendue ! 😊","['92217089', '65894766', '61625562', '75708086']","['75708086', '61625562', '65894766', '92217089', '48082625']",1.0,1.0,1.0,False,1.388,0.9230769230769231,0.6653904590965904,0.99999999998,1.0,0.8048859463178359
+q09,recommandation,Quelles expositions de photographie puis-je voir en ce moment ?,Dans le cadre du Bicentenaire de la photographie : « Lucien Hervé. Dialogue avec le Soleil » au Pavillon Populaire (9 décembre 2026 - 11 avril 2027) et « Disparition(s) ! » aux Archives Pierresvives (jusqu'au 27 février 2027) ; une exposition collective « Comme une forme commune » est prévue à la Halle Tropisme du 8 au 21 mars 2027.,"Voici les expositions de photographie encore accessibles à Montpellier en ce moment (6 décembre 2026) :
+
+1. **Visite guidée : les trésors photographiques des Archives**
+   *Dates* : Jusqu'au **16 décembre 2026**
+   *Lieu* : Pierresvives, 907 rue du professeur Blayac
+   *Lien* : [Plus d'infos](https://openagenda.com/bicentenaire-photographie-fr/events/visite-guidee-les-tresors-photographiques-de-archives)
+
+2. **Disparition(s) ! Présentation de documents d'archives**
+   *Dates* : Jusqu'au **27 février 2027**
+   *Lieu* : Pierresvives, 907 rue du professeur Blayac
+   *Lien* : [Plus d'infos](https://openagenda.com/bicentenaire-photographie-fr/events/disparus-presentation-de-documents-darchives)
+
+*(Les autres expositions mentionnées dans le contexte sont passées.)*
+
+Tu veux des détails sur l'une d'elles ? 😊","['51480428', '3525541', '44021628']","['7108559', '5486904', '9740826', '3525541', '36695222']",1.0,0.3333333333333333,0.25,False,2.021,0.6363636363636364,0.8552661701295338,0.249999999975,0.0,0.5685088859643836
+q10,recommandation,Que faire au musée Fabre pendant la Nuit européenne des musées ?,"Le samedi 23 mai 2026 à partir de 19h, le musée Fabre proposait notamment une chasse « À la recherche des trésors cachés du musée » et « Une nuit sur l'Olympe », un marathon mythologique à travers les collections.","Voici les événements proposés au **Musée Fabre** pour la **Nuit européenne des musées** (samedi 23 mai 2026) :
+
+1. **Une nuit sur l'Olympe**
+   *19h00* – Marathon mythologique à travers les collections.
+   📍 Musée Fabre, 39 Boulevard de Bonnes Nouvelles
+   [Lien](https://openagenda.com/ndm-2026-occitanie/events/une-nuit-sur-lolympe)
+
+2. **Les grands donateurs**
+   *20h00 & 21h00* – Visite dédiée aux donateurs du musée (François-Xavier Fabre, Antoine Valedau, Alfred Bruyas).
+   📍 Musée Fabre
+   [Lien](https://openagenda.com/ndm-2026-occitanie/events/les-grands-donateurs)
+
+3. **À la recherche des trésors cachés du musée**
+   *19h00* – Chasse au trésor avec carte et tatouages éphémères pour les enfants.
+   📍 Musée Fabre
+   [Lien](https://openagenda.com/ndm-2026-occitanie/events/a-la-recherche-des-tresors-caches-du-musee)
+
+4. **Musée sans exception**
+   *19h00* – Exposition des créations des ateliers publics (2025-2026).
+   📍 Musée Fabre
+   [Lien](https://openagenda.com/ndm-2026-occitanie/events/musee-sans-exception)
+
+5. **Nuit des écrivains**
+   *19h30 à 22h30* – Rencontres avec 6 auteurs (dont Lydie Salvayre) et lectures d’œuvres inspirées des collections.
+   📍 Musée Fabre
+   [Lien](https://openagenda.com/ndm-2026-occitanie/events/nuit-des-ecrivains)
+
+Tous ces événements sont **gratuits** et ont lieu le **23 mai 2026**. Bonne visite ! 🎨✨","['73193679', '59540180']","['59540180', '83211787', '73193679', '3037544', '54072331']",1.0,1.0,1.0,False,3.342,0.76,0.8665049665454575,0.8055555555287036,1.0,0.4413725990801649
+q11,recommandation,Quelles visites de jardins étaient proposées pour les Rendez-vous aux jardins ?,"Pour les Rendez-vous aux jardins 2026 (5-7 juin), on pouvait notamment faire une visite découverte et un parcours sensoriel au Jardin de la Reine (6 et 7 juin, gratuit), une visite du Jardin des plantes et une sortie sur le chant des oiseaux au Bois de Montmaur (5 juin à 19h).","Voici les visites de jardins proposées pour les **Rendez-vous aux jardins** (5-7 juin 2026) :
+
+1. **Visite découverte et parcours sensoriel au jardin**
+   *Dates* : 6 et 7 juin 2026
+   *Lieu* : Jardin de la Reine, 1bis Rue du Jardin de la Reine, 34000 Montpellier
+   *Lien* : [Plus d'infos](https://openagenda.com/rdvj-2026-occitanie/events/visite-libre-ou-guidee-zoom-sur-lhistoire-du-jardin-et-son-lien-etroit-avec-la-ville)
+
+2. **Balade au fil des jardins**
+   *Date* : 6 juin 2026 à 9h30
+   *Lieu* : CAUE de l'Hérault, 19 rue Saint-Louis, 34000 Montpellier
+   *Lien* : [Plus d'infos](https://openagenda.com/rdvj-2026-occitanie/events/balade-au-fil-des-jardins)
+
+*(L'événement pour scolaires du 5 juin n'est pas ouvert au grand public.)*
+
+Si tu cherches d'autres dates ou types de visites, n'hésite pas à préciser ! 😊","['25598511', '42820613', '54836132']","['60142322', '25598511', '42820613', '44874953', '13917269']",1.0,0.6666666666666666,0.5,False,3.119,0.8,0.8976098948396368,0.49999999995,0.3333333333333333,0.7079803889882431
+q12,recommandation,Quels concerts gratuits pour la Fête de la musique 2026 ?,"Pour la Fête de la musique 2026, on trouvait par exemple The Calabashes (rock indie) le 20 juin sur l'esplanade Charles de Gaulle, la chorale GospelSystem le 21 juin à Antigone et la soprano ElectroLyz au Jardin des Plantes le 21 juin.","Voici les concerts gratuits pour la **Fête de la musique 2026** à Montpellier :
+
+1. **The Calabashes** (rock indie)
+   📅 **Samedi 20 juin, 18h30**
+   📍 Carousel de l'esplanade Charles de Gaulle
+   🔗 [Lien](https://openagenda.com/fetedelamusique2026/events/the-calabashes-rock-indie)
+
+2. **Chorale POP et MELODIC en concert**
+   📅 **Dimanche 21 juin, 18h30**
+   📍 Maison pour tous George Sand, 25 Avenue Saint-André de Novigens
+   🔗 [Lien](https://openagenda.com/fetedelamusique2026/events/chorale-pop-et-melodic-en-concert)
+
+3. **QG en Terrasse & 3 concerts** (dont *L'art des muses* et *Love Report*)
+   📅 **Dimanche 21 juin, 15h00**
+   📍 Quartier Généreux, 2 quai des Tanneurs
+   🔗 [Lien](https://openagenda.com/fetedelamusique2026/events/qg-en-terrasse-and-3-concerts)
+
+Bonne écoute ! 🎶","['35079704', '1122552', '57130435']","['35079704', '53459021', '10388903', '62686486', '46276006']",1.0,0.3333333333333333,1.0,False,3.188,0.7272727272727273,0.9006099995750465,0.9999999999,0.3333333333333333,0.3201361439109013
+q13,recommandation,Un spectacle autour du jazz et de Stan Getz ?,"« Qui êtes-vous Monsieur Getz ? », une balade en musique et en images autour de Stan Getz, a eu lieu au JAM le jeudi 15 janvier 2026 à 18h30, en entrée libre.","Voici un événement qui correspond à ta recherche :
+
+**Qui êtes-vous Monsieur Getz ?**
+📅 **Jeudi 15 janvier 2026 à 18h30**
+📍 **Le JAM, 100 rue Ferdinand de Lesseps, Montpellier**
+🎶 Un spectacle documentaire en musique et en images autour de Stan Getz.
+🔗 [Lien vers l'événement](https://openagenda.com/theatre-de-la-palabre/events/qui-etes-vous-monsieur-getz-672641)
+
+*Entrée libre !* 🎉",['91230094'],"['91230094', '42217949', '29694762', '12377485', '62686486']",1.0,1.0,1.0,False,1.725,0.8571428571428571,0.6220797974268083,0.9999999999,1.0,0.804665434240845
+q14,recommandation,Une activité pour enfants à l'Opéra Comédie ?,"Lors du week-end « Tous à l'Opéra ! » (9 et 10 mai 2026), l'Opéra Comédie proposait l'atelier participatif « Chantez avec Opéra Junior ! » le samedi 9 mai, ainsi qu'une visite libre de l'Opéra.","Voici une activité parfaite pour les enfants à l'Opéra Comédie :
+
+**Chantez avec Opéra Junior !**
+📅 **Samedi 9 mai 2026** (à 10h00 ou 11h15)
+📍 **Opéra Comédie - Salle Molière**, Place Molière, 34000 Montpellier
+🎤 **Atelier participatif** où les jeunes chanteurs d’Opéra Junior invitent les enfants à chanter avec eux !
+
+💡 **Gratuit sur réservation**
+🔗 [Réservez ici](https://openagenda.com/tous-a-lopera-2026/events/chantez-avec-opera-junior)
+
+Un moment ludique et musical à ne pas manquer ! 🎶","['92063467', '72262533']","['92063467', '37943328', '12042151', '11595205', '78189837']",1.0,0.5,1.0,False,2.035,0.875,0.8786000608539561,0.9999999999,0.0,0.7004308762722871
+q15,factuel,Où a lieu le colloque international Vinid'Occ ?,"Le colloque international Vinid'Occ a lieu au Corum, place Charles de Gaulle à Montpellier, du 8 au 10 décembre 2026.","Le **Colloque International Vinid’Occ** a lieu au **Corum**, Place Charles de Gaulle, Montpellier (34).
+
+🔗 [Plus d'infos](https://openagenda.com/toutes-les-chambres-agriculture-agregees/events/colloque-international-vinidocc)",['7900856'],"['7900856', '1057547', '15164232', '29797185', '64358403']",1.0,1.0,1.0,False,1.247,0.6,0.9247811194638801,0.9999999999,1.0,0.6597428861834207
+q16,factuel,Quel concert de La Mal Coiffée a eu lieu à Montpellier ?,"La Mal Coiffée a donné un concert au JAM à Montpellier le vendredi 3 avril 2026 à 21h, autour de son album Rojas.","Le concert de **La Mal Coiffée** à Montpellier a eu lieu le **vendredi 3 avril 2026 à 21h** au **JAM** (100 rue Ferdinand de Lesseps).
+
+*Cet événement est passé.* 😊",['46583013'],"['46583013', '9797278', '12377485', '68298029', '67147633']",1.0,1.0,1.0,False,1.296,0.75,0.9107128583014932,0.9999999999,1.0,0.6074531089141139
+q17,hors_perimetre,Quels matchs de football joue le Montpellier HSC en décembre ?,Je n'ai pas d'information sur les matchs du Montpellier HSC dans les événements disponibles.,Aucun événement lié au football ou au Montpellier HSC n'est disponible dans le contexte fourni. Je peux reformuler ta question si tu veux ! 😊,[],"['61625562', '75708086', '65894766', '92217089', '59654702']",,,,True,1.33,,,,,
+q18,hors_perimetre,Quels sont les concerts prévus à Lille ce mois-ci ?,Je ne dispose que d'événements à Montpellier : je n'ai pas d'information sur les concerts à Lille.,Aucun événement prévu à Lille dans le contexte actuel. Souhaitez-vous que je reformule votre demande ou que je vérifie d'autres villes ? 😊,[],"['72640103', '12377485', '78579426', '9797278', '29694762']",,,,True,1.065,,,,,

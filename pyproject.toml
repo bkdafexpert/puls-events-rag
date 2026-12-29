@@ -13,10 +13,14 @@ dependencies = [
     "langchain-mistralai>=1.2.0",
     "langchain-text-splitters>=1.2.0",
     "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
     "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
     "uvicorn[standard]>=0.55.0",
 ]
+
+[project.scripts]
+puls-events-api = "puls_events_rag.api:run"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
@@ -34,6 +38,7 @@ eval = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+filterwarnings = ["ignore:`langchain-community` is being sunset:DeprecationWarning"]
 markers = ["mistral: tests qui appellent l'API Mistral (MISTRAL_API_KEY requise)"]
 
 [tool.ruff]
@@ -50,3 +55,6 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
 "scripts/*" = ["S"]
+
+[tool.uv]
+default-groups = ["dev", "eval"]
