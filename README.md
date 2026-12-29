@@ -7,13 +7,94 @@ Ce dépôt contient le POC (preuve de concept) d'un chatbot pour Puls-Events. Le
 - **Mistral** fournit les embeddings `mistral-embed` et la génération `mistral-small-latest` ;
 - **FastAPI** expose l'API REST.
 
+## Architecture du système
+
+L'architecture est décrite par deux diagrammes UML : un diagramme de **composants** (de quoi le système est fait) et un diagramme de **séquence** (ce qui se passe quand un utilisateur pose une question).
+
+### Diagramme de composants UML
+
+![Diagramme de composants UML du système RAG](docs/architecture.svg)
+
+Le système suit deux parcours :
+
+- **L'indexation**, exécutée à la demande (`scripts/build_index.py` ou `POST /rebuild`) : OpenAgenda → `data.py` → `events.parquet` → `indexing.py` → index Faiss.
+- **La réponse à une question**, exécutée à chaque appel : client → `api.py` → `rag.py` → index Faiss → Mistral → réponse et sources.
+
+Les deux parcours ne partagent que l'index Faiss. On peut donc poser des questions sans recollecter les données.
+
+### Diagramme de séquence UML : `POST /ask`
+
+```mermaid
+sequenceDiagram
+    actor U as Utilisateur
+    participant A as api.py (FastAPI)
+    participant R as rag.py (RAGService)
+    participant F as Index Faiss
+    participant M as API Mistral
+
+    U->>A: POST /ask {question, k}
+    A->>A: Validation Pydantic (sinon 422)
+    A->>R: ask(question, k)
+    R->>F: similarity_search_with_score (60 candidats)
+    F->>M: Question à vectoriser (mistral-embed)
+    M-->>F: Vecteur de 1 024 dimensions
+    F-->>R: 60 chunks les plus proches et leurs distances
+    R->>R: +0,05 aux événements terminés,<br/>1 chunk par événement, k meilleurs
+    R->>M: Prompt : consignes, date du jour, contexte, question
+    M-->>R: Réponse rédigée (mistral-small-latest)
+    R-->>A: RAGAnswer (réponse, sources, latence)
+    A-->>U: 200 JSON {question, answer, sources, latency_s}
 ```
-OpenAgenda (Opendatasoft) ─► collecte + nettoyage ─► découpage en chunks ─► mistral-embed ─► index Faiss
-                                                                                                  │
-Question ─► POST /ask ─► embedding de la question ─► k plus proches voisins (1 chunk / événement) ┘
-                                   │
-                                   └─► prompt (contexte + date du jour + consignes) ─► Mistral ─► réponse + sources
-```
+
+### Rôle de chaque composant
+
+#### Composants du projet
+
+**`config.py` : configuration**
+- **Rôle** : regroupe tous les paramètres (modèles, ville, taille des chunks, k, pénalité, chemins) dans une classe `Settings`.
+- **Entrée → sortie** : variables d'environnement ou fichier `.env` → objet `Settings` typé, transmis aux autres composants.
+- **Pourquoi** : `pydantic-settings` vérifie les types, et `SecretStr` évite d'afficher la clé Mistral dans les logs.
+
+**`data.py` : collecte et nettoyage**
+- **Rôle** : télécharge les événements de Montpellier, puis les nettoie (HTML, doublons, événements sans titre, dates).
+- **Entrée → sortie** : export JSON d'Opendatasoft → `data/raw/events.json` (brut) et `data/processed/events.parquet` (une ligne par événement).
+- **Pourquoi** : le fichier Parquet conserve les types (dates, listes) et permet de reconstruire l'index sans rappeler OpenAgenda.
+
+**`indexing.py` : découpage et vectorisation**
+- **Rôle** : transforme chaque événement en un ou plusieurs chunks avec en-tête et métadonnées, les fait vectoriser par Mistral, puis enregistre et recharge l'index.
+- **Entrée → sortie** : table des événements → 1 094 vecteurs dans `index/`.
+- **Pourquoi** : le découpage garde des textes courts et précis pour la recherche ; l'en-tête répété rattache chaque chunk à sa date et à son lieu.
+
+**`pipeline.py` : reconstruction de l'index**
+- **Rôle** : enchaîne `data.py` et `indexing.py` dans une seule fonction, `rebuild()`, et vérifie que tous les événements sont bien indexés avant d'enregistrer.
+- **Entrée → sortie** : option `fetch` (recollecter ou non) → index enregistré et statistiques (événements, chunks).
+- **Pourquoi** : le script et l'API utilisent exactement le même code de reconstruction.
+
+**`rag.py` : cœur du système RAG**
+- **Rôle** : la classe `RAGService` recherche les événements proches de la question, construit le prompt et demande la réponse au modèle.
+- **Entrée → sortie** : question et nombre d'événements k → `RAGAnswer` (réponse, sources, contextes, latence).
+- **Pourquoi** : c'est un point d'entrée unique, utilisé par l'API et par l'évaluation. On évalue donc le système réellement exposé.
+
+**`api.py` : exposition du système**
+- **Rôle** : expose `/ask`, `/rebuild` et `/health`, valide les requêtes et traduit les erreurs en codes HTTP. Le `RAGService` est chargé une seule fois, au démarrage.
+- **Entrée → sortie** : requête HTTP JSON → réponse HTTP JSON.
+- **Pourquoi** : FastAPI valide les données avec Pydantic et génère la documentation Swagger.
+
+**`evaluation.py` et `scripts/evaluate_rag.py` : mesure de la qualité**
+- **Rôle** : le script pose les 18 questions annotées à `RAGService` ; `evaluation.py` calcule hit@5, rappel@5, MRR et le taux de refus ; Ragas complète avec Mistral comme juge.
+- **Entrée → sortie** : `eval/qa_reference.jsonl` → `reports/eval_details.csv` et `reports/eval_summary.json`.
+- **Pourquoi** : la recherche et la génération sont mesurées séparément, ce qui permet de savoir laquelle corriger.
+
+#### Données et services externes
+
+| Composant | Rôle dans le système | Pourquoi ce choix |
+|---|---|---|
+| **OpenAgenda (via Opendatasoft)** | Source des événements publics | Données ouvertes, accessibles sans clé, filtrables par ville et par date |
+| **Index Faiss** (`index/`) | Stocke les vecteurs et retrouve les chunks les plus proches de la question ; les textes et métadonnées sont enregistrés à côté | Fonctionne en local, sans serveur ; la recherche exacte suffit pour environ 1 000 vecteurs |
+| **`mistral-embed`** | Transforme les chunks et les questions en vecteurs de 1 024 dimensions | Le même modèle sert aux deux, condition nécessaire pour pouvoir les comparer ; il traite le français |
+| **`mistral-small-latest`** | Rédige la réponse à partir des événements trouvés | Environ 1,8 s par réponse en moyenne, recherche comprise ; intégré à LangChain |
+| **LangChain** | Relie les briques : découpage, accès à Faiss, prompt, appel du modèle | Interfaces communes : on peut changer de modèle ou de base vectorielle sans réécrire la chaîne |
+| **Docker** | Emballe l'API ; `data/` et `index/` sont montés en volumes | Même environnement sur toutes les machines ; l'index se met à jour sans reconstruire l'image |
 
 ## Démarrage rapide
 
@@ -53,6 +134,7 @@ docker compose up --build
 | `eval/qa_reference.jsonl` | Jeu de test annoté (18 questions) |
 | `tests/` | Tests unitaires (Pytest) |
 | `Dockerfile`, `docker-compose.yml` | Conteneurisation de l'API |
+| `docs/architecture.svg` | Diagramme de composants UML |
 | `livrables/` | Présentation de soutenance (PowerPoint) |
 
 ## Données
